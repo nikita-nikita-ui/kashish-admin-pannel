@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
 import AdminLayout from "../layouts/AdminLayout";
 import "./BarChart/Orders.css"; // CSS import
+import { useNavigate } from "react-router-dom";
 
 export default function OrdersPage() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
+
+  const navigate = useNavigate();
+
 
   useEffect(() => {
     // Dummy API data
@@ -49,6 +53,14 @@ export default function OrdersPage() {
           onChange={(e) => setSearchTerm(e.target.value)}
         />
       </div>
+      <div className="container">
+        <div className="box"> Pending Orders
+          (No Action taken
+          by seller)</div>
+        <div className="box"> Cancelled Orders</div>
+        <div className="box">Processing Orders</div>
+        <div className="box">New Orders</div>
+      </div>
 
       {loading ? (
         <p style={{ color: "white" }}>Loading orders...</p>
@@ -81,8 +93,8 @@ export default function OrdersPage() {
                 <td>{o.buyerId}</td>
                 <td>{o.sellerId}</td>
                 <td>{o.productId}</td>
-                <td><button className="btn save">Save</button></td>
-                <td><button className="btn manage">Manage</button></td>
+                <td><button className="btn save">See</button></td>
+                <td><button className="btn manage" onClick={()=> navigate("/order-tracking")} >Manage</button></td>
               </tr>
             ))}
           </tbody>

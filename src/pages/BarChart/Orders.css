@@ -3,12 +3,26 @@
   color: #555;
   font-size: 22px;
   font-weight: 600;
+
+}
+.search-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.search-box input {
+  padding: 18px 22px;  /* increases height */
+  width: 30%;        /* increases width */
+  font-size: 16px;     /* larger text */
+  border-radius: 10px;
+  border: 1.5px solid #ccc;
 }
 
 .search-filter {
   display: flex;
   gap: 10px;
   margin-bottom: 20px;
+
 }
 
 .search-filter input {
@@ -77,4 +91,24 @@
 
 .btn.manage {
   background: green;
+}
+
+.container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+
+}
+
+.box {
+  border: 1.5px solid black;
+  width: 12vw;
+  height: 12vh;
+  margin: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border-radius: 12%;
+  font-size: larger;
 }

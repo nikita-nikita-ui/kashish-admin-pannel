@@ -1,4 +1,4 @@
-/* Navbar.css - place next to Navbar.jsx and import as shown */
+
 
 .app-navbar {
   height: 60px;
@@ -25,31 +25,8 @@
 }
 
 /* Search */
-.search-wrap {
-  display: flex;
-  align-items: center;
-  gap: 0;
-}
 
-.nav-search {
-  padding: 8px 10px;
-  border: 1px solid #e6edf3;
-  border-right: 0;
-  width: 260px;
-  border-radius: 6px 0 0 6px;
-  outline: none;
-  font-size: 14px;
-}
 
-.search-btn {
-  padding: 8px 12px;
-  border: 1px solid #3b82f6;
-  background: #3b82f6;
-  color: white;
-  border-radius: 0 6px 6px 0;
-  cursor: pointer;
-  font-weight: 500;
-}
 
 /* Right side */
 .nav-right {

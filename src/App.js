@@ -11,6 +11,7 @@ import Advertisement from './pages/Advertisement';
 import Settings from './pages/Settings';
 import ViewProfile from './pages/ViewProfile';
 import UpdateProfile from './pages/UpdateProfile';
+import OrderTracking from './pages/OrderTracking';
 
 //  PrivateRoute component
 function PrivateRoute({ children }) {
@@ -94,6 +95,11 @@ function App() {
             <UpdateProfile />
           </PrivateRoute>
         } />
+         <Route path="/order-tracking" element={
+          <PrivateRoute>
+            <OrderTracking />
+          </PrivateRoute>
+         } />
       </Routes>
     </Router>
   );

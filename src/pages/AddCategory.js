@@ -1,12 +1,79 @@
-import React from "react";
-import { useNavigate } from "react-router-dom"; 
-import "./BarChart/AddCategory.css"; 
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import "./BarChart/AddCategory.css";
 
 export default function AddCategory() {
   const navigate = useNavigate();
 
+  const [color, setColors] = useState([]);
+  const [category, setCategory] = useState([]);
+  const [sizes, setSizes] = useState([]);
+  const [specifications, setSpecifications] = useState([]);
+
+
+
+  useEffect(() => {
+    async function fetchAllData() {
+      try {
+        let token = "34|aZU2vxFzktHZcyyLWletpzbszwnNwa3Gh6xhEK960c5cc3eb";
+
+        // Run All APIs Together
+        const [
+          catRes,
+          colorRes,
+          sizeRes,
+          specRes,
+          // volumeRes
+        ] = await Promise.all([
+          fetch("https://kalkideals.com/api/admin/categories", {
+            headers: { Authorization: `Bearer ${token}` }
+          }),
+          fetch("https://kalkideals.com/api/admin/colors", {
+            headers: { Authorization: `Bearer ${token}` }
+          }),
+          fetch("https://kalkideals.com/api/admin/sizes", {
+            headers: { Authorization: `Bearer ${token}` }
+          }),
+          fetch("https://kalkideals.com/api/admin/specifications", {
+            headers: { Authorization: `Bearer ${token}` }
+          }),
+          // fetch("https://kalkideals.com/api/admin/volumes", {
+          //   headers: { Authorization: `Bearer ${token}` }
+          // })
+        ]);
+
+        // Convert all responses to JSON
+        const [
+          catJson,
+          colorJson,
+          sizeJson,
+          specJson,
+          // volumeJson
+        ] = await Promise.all([
+          catRes.json(),
+          colorRes.json(),
+          sizeRes.json(),
+          specRes.json(),
+          // volumeRes.json()
+        ]);
+
+        setCategory(catJson?.categories || []);
+        setColors(colorJson?.colors || []);
+        setSizes(sizeJson?.sizes || []);
+        setSpecifications(specJson?.specifications || []);
+        // setVolume(volumeJson?.volumes || []);
+
+      } catch (error) {
+        console.log("API error:", error);
+      }
+    }
+
+    fetchAllData();
+  }, []);
+
+
   const handleDone = () => {
-    navigate("/dashboard"); 
+    navigate("/dashboard");
   };
 
   return (
@@ -22,9 +89,9 @@ export default function AddCategory() {
       <div className="section">
         <h3>Add Category</h3>
         <div className="options">
-          <button className="option">Colorless</button>
-          <button className="option">Transparent</button>
-          <button className="option">Multi Color</button>
+          {category.map((cat, index) => (
+            <button className="option" key={index}>{cat.cetegory}</button>
+          ))}
         </div>
         <button className="add-btn">Add</button>
       </div>
@@ -33,10 +100,11 @@ export default function AddCategory() {
       <div className="section">
         <h3>Add Color</h3>
         <div className="options">
-          <button className="option">White</button>
-          <button className="option">Blue</button>
-          <button className="option">Green</button>
-          <button className="option">Orange</button>
+          {color.map((color, index) => {
+            return (
+              <button className="option" key={index}>{color.color}</button>
+            )
+          })}
         </div>
         <button className="add-btn">Add</button>
       </div>
@@ -45,9 +113,11 @@ export default function AddCategory() {
       <div className="section">
         <h3>Add Size</h3>
         <div className="options">
-          <button className="option">A2</button>
-          <button className="option">B2</button>
-          <button className="option">B1</button>
+          {sizes.map((size, index) => {
+            return(
+              <button className="option" key={index}>{size.size}</button>
+            )
+          })}
         </div>
         <button className="add-btn">Add</button>
       </div>
@@ -56,9 +126,11 @@ export default function AddCategory() {
       <div className="section">
         <h3>Add Specification</h3>
         <div className="options">
-          <button className="option">Waist color</button>
-          <button className="option">Button design</button>
-          <button className="option">Extra length</button>
+         {specifications.map((spec, i) => {
+          return(
+            <button className="option" key={i}>{spec.specification}</button>
+          )
+         })}
         </div>
         <button className="add-btn">Add</button>
       </div>

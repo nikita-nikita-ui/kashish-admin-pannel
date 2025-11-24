@@ -1,81 +1,99 @@
 .add-category-container {
   padding: 20px;
-  font-family: Arial, sans-serif;
-  background: #f8f8f8;
-  min-height: 100vh;
+  /* max-width: 900px; */
+  margin: auto;
+  background: rgb(245, 245, 245);
 }
 
 .page-title {
-  color: #999;
-  font-size: 18px;
-  margin-bottom: 15px;
+  font-size: 22px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: rgb(156, 156, 156);
 }
-
-.header-bar {
-  background: #004aad;
-  color: #fff;
-  padding: 15px;
+.nav{
+  height: 70px;
+  background-color: #4375af;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  border-radius: 6px;
+  padding:0px 20px ;
   margin-bottom: 20px;
+  border-radius: 12px;
 }
-
-.header-bar .title {
-  font-size: 16px;
-  font-weight: bold;
+.btn{
+  background-color: #4375af;
 }
-
-.done-btn {
-  background: #4b6fff;
-  border: none;
-  color: white;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
+.btn:hover{
+  background-color: #1167c9;
+}
+.btn{
+  margin-left: 10px;
 }
 
 .section {
-  background: #fff;
-  padding: 15px;
-  border-radius: 6px;
-  margin-bottom: 15px;
-  box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
-}
-
-.section h3 {
-  margin-bottom: 10px;
-  font-size: 16px;
-  color: #333;
+  margin-bottom: 35px;
+  /* border: 2px solid black; */
+  border-radius: 12px;         
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+  padding: 15px;                 
+  background-color: #fff;        
 }
 
 .options {
   display: flex;
-  gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  gap: 12px;
 }
 
-.option {
-  border: 1px solid #ccc;
-  padding: 8px 14px;
-  border-radius: 5px;
-  background: #fff;
+.option-item {
+  position: relative;
+  padding: 8px 15px;
+  background: #f2f2f2;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.option-item:hover {
+  background: #e3e3e3;
+}
+
+.delete-hover-btn {
+  display: none;
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: rgb(250, 71, 71);
+  color: white;
+  border: none;
+  font-size: 8px;
+  padding: 3px 5px;
+  border-radius: 50%;
   cursor: pointer;
 }
 
-.option:hover {
-  border-color: #004aad;
+.option-item:hover .delete-hover-btn {
+  display: block;
+}
+
+.input-box {
+  margin-top: 12px;
+  padding: 10px;
+  width: 240px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
 }
 
 .add-btn {
-  background: #4bb2ff;
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: #4a90e2;
   border: none;
-  color: #fff;
-  padding: 8px 18px;
+  color: white;
   border-radius: 6px;
   cursor: pointer;
-  font-weight: bold;
+}
+
+.add-btn:hover {
+  background: #357ac9;
 }

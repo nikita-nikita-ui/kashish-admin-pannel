@@ -264,4 +264,12 @@ export default function AddCategory() {
 }
 
 
-// Remaining part ==> delete and Update API of Specification
+/**
+Remaining part
+AddCategory ==> delete and Update API of Specification
+dashbord ==> API Integration in dashbord
+order ==> API integration
+Notification section
+Coupon Management
+certified managment
+ */

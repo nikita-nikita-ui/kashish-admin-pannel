@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import AdminLayout from "../layouts/AdminLayout";
 import "./BarChart/Sellers.css";
+import { BASE_URL } from "../api/BaseUrl";
 
 export default function Sellers() {
 const [sellers, setSellers] = useState([]);
 const [loading, setLoading] = useState(true);
 
 useEffect(() => {
-fetch("https://kalkideals.com/api/admin/Sellers")
+fetch(`${BASE_URL}/api/admin/Sellers`)
 .then((res) => res.json())
 .then((data) => {
 if (data.status && data.sellers) {

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./BarChart/Login.css";
+import { BASE_URL } from "../api/BaseUrl";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -9,7 +10,7 @@ export default function Login() {
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
-  const LOGIN_URL = "https://kalkideals.com/api/admin/login"; 
+  const LOGIN_URL = `${BASE_URL}/api/admin/login`; 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -53,7 +54,7 @@ export default function Login() {
 
   return (
     <div className="login-page">
-      {/* 🔴 Error message at top center */}
+      {/* Error message at top center */}
       {error && <h2 className="error-top-message">{error}</h2>}
 
       <div className="login-container">

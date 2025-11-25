@@ -85,6 +85,7 @@ export default function Login() {
             <button type="submit" className="login-btn" disabled={loading}>
               {loading ? "Logging in..." : "Login"}
             </button>
+            <a>Forget Password</a>
           </form>
         </div>
       </div>

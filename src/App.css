@@ -36,3 +36,43 @@
     transform: rotate(360deg);
   }
 }
+
+/* DARK MODE */
+/* .dark-mode {
+  background-color: #111 !important;
+  color: #eee !important;
+}
+
+.dark-mode .settings-container {
+  background: #1e1e1e;
+}
+
+.dark-mode .settings-card {
+  background: #252525;
+  box-shadow: none;
+}
+
+.dark-mode .setting-item {
+  background: #2d2d2d;
+  border-color: #444;
+}
+
+.dark-mode .save-btn {
+  background: #444;
+}
+
+.dark-mode .save-btn:hover {
+  background: #666;
+}
+
+.dark-mode .logout-btn {
+  background: #aa2d2d;
+}
+
+.dark-mode .logout-btn:hover {
+  background: #cc3333;
+}
+
+.dark-mode .slider {
+  background-color: #666;
+} */

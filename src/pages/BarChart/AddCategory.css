@@ -63,8 +63,8 @@
   position: absolute;
   top: -6px;
   right: -6px;
-  background: rgb(250, 71, 71);
-  color: white;
+  background: white;
+  color:red;
   border: none;
   font-size: 8px;
   padding: 3px 5px;
@@ -96,4 +96,48 @@
 
 .add-btn:hover {
   background: #357ac9;
+}
+/* ===== MODAL BACKDROP ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* ===== MODAL BOX ===== */
+.modal-box {
+  background: #fff;
+  padding: 25px;
+  width: 350px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  text-align: center;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.modal-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* smooth pop effect */
+@keyframes fadeIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.edit-btn {
+  margin-left: 10px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  font-size: 18px;
 }

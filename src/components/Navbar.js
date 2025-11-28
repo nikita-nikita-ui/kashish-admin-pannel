@@ -1,132 +1,138 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import defaultImg from "../img/admin_profile.webp";
-
+import "./Navbar.css";
 
 export default function Navbar({ onSearch }) {
+  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
   const [adminName, setAdminName] = useState("");
   const [profile, setProfile] = useState(null);
+  const [open, setOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
-  useEffect(()=>{
-    async function adminProfile(){
-     try{
-       let res = await fetch("https://kalkideals.com/api/admin/profile",{
-        headers:{
-          Authorization: `Bearer 34|aZU2vxFzktHZcyyLWletpzbszwnNwa3Gh6xhEK960c5cc3eb`,
+  // load initial from localStorage then fallback to API
+  useEffect(() => {
+    const loadFromStorage = () => {
+      const storedName = localStorage.getItem("adminName");
+      const storedImage = localStorage.getItem("adminImage");
+      if (storedName) setAdminName(storedName);
+      if (storedImage) setProfile(storedImage);
+    };
+
+    loadFromStorage();
+
+    // if not present, try fetch; uses authToken key you saved on login
+    const token = localStorage.getItem("authToken");
+    if ((!localStorage.getItem("adminName") || !localStorage.getItem("adminImage")) && token) {
+      (async () => {
+        try {
+          const res = await fetch(`${process.env.REACT_APP_BASE_URL || "https://kalkideals.com"}/api/admin/profile`, {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          const json = await res.json();
+          const admin = json?.admin || json?.data || null;
+          if (admin) {
+            setAdminName(admin.name || "");
+            setProfile(admin.image || null);
+            localStorage.setItem("adminName", admin.name || "");
+            if (admin.image) localStorage.setItem("adminImage", admin.image);
+          }
+        } catch (err) {
+          // silent fail - we already have defaults
+          // console.error("Navbar fetch error:", err);
         }
-       });
-       
-       let json = await res.json();
-       let admin = json?.admin;
-
-       if(admin){
-        setAdminName(admin.name);
-        setProfile(admin.image);
-       }
-      
-     }catch(error){
-      console.log("error : ", error);
-     }
+      })();
     }
-    adminProfile()
-  }, [])
+
+    // listen for storage changes (so navbar updates when another tab or update writes into localStorage)
+    const onStorage = (e) => {
+      if (e.key === "adminName") setAdminName(e.newValue || "");
+      if (e.key === "adminImage") setProfile(e.newValue || null);
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  // close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleLogout = () => {
+    if (window.confirm("Are you sure you want to logout?")) {
+      localStorage.clear();
+      navigate("/login");
+    }
+  };
 
   const handleSearch = () => {
-    if (onSearch) {
-      onSearch(searchTerm); // Parent component me callback
-    }
-    console.log("Searching for:", searchTerm);
+    if (onSearch) onSearch(searchTerm);
   };
 
   const handleKeyPress = (e) => {
-    if (e.key === "Enter") {
-      handleSearch();
-    }
+    if (e.key === "Enter") handleSearch();
   };
 
+  // build profile image url if stored value is filename
+  const profileSrc = profile
+    ? profile.startsWith("http") || profile.startsWith("data:")
+      ? profile
+      : `${process.env.REACT_APP_BASE_URL || "https://kalkideals.com"}/uploads/admin/${profile}`
+    : defaultImg;
+
   return (
-    <div style={{
-      height: '60px',
-      background: '#f8fafc',
-      borderBottom: '1px solid #F6F8F9FF',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      padding: '0 20px',
-      position: 'fixed',
-      width: 'calc(100% - 220px)',
-      left: '220px',
-      top: 0,
-      boxSizing: 'border-box',
-      zIndex: 1000
-    }}>
-      {/* Left: Search Input + Button */}
-      <div style={{ display: 'flex', gap: '5px', alignItems: 'center' }}>
-        <input
-          type="text"
-          placeholder="Search..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          onKeyPress={handleKeyPress}
-          style={{
-            padding: '6px 10px',
-            borderRadius: '4px 0 0 4px',
-            border: '1px solid #F6F8F9FF',
-            width: '250px',
-            outline: 'none'
-          }}
-        />
-        <button
-          onClick={handleSearch}
-          style={{
-            padding: '6px 12px',
-            border: '1px solid #ccc',
-            borderLeft: '0',
-            borderRadius: '0 4px 4px 0',
-            background: '#3b82f6',
-            color: 'white',
-            cursor: 'pointer'
-          }}
-        >
-          Search
-        </button>
-      </div>
-
-      {/* Right: Admin Profile + Notification */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-        {/* Admin Profile */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}>
-          <span>{adminName}</span>
-          <img 
-             src={
-              profile
-                ? `https://kalkideals.com/uploads/admin/${profile}`
-                : defaultImg
-            }
-            alt="Profile" 
-            style={{ borderRadius: '50%', width: '35px', height: '35px' }}
+    <header className="app-navbar">
+      <div className="nav-left">
+        <div className="search-wrap">
+          <input
+            className="nav-search"
+            type="text"
+            placeholder="Search..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            onKeyPress={handleKeyPress}
           />
-        </div>
-
-        {/* Notification Icon */}
-        <div style={{ position: 'relative', cursor: 'pointer' }}>
-          <img 
-            src="https://cdn-icons-png.flaticon.com/512/1827/1827392.png" 
-            alt="Notifications" 
-            style={{ width: '25px', height: '25px' }}
-          />
-          <span style={{
-            position: 'absolute',
-            top: '-5px',
-            right: '-5px',
-            background: 'red',
-            color: 'white',
-            borderRadius: '50%',
-            padding: '2px 6px',
-            fontSize: '12px'
-          }}>3</span>
+          <button className="search-btn" onClick={handleSearch}>Search</button>
         </div>
       </div>
-    </div>
+
+      <div className="nav-right">
+       
+
+        <div className="profile-area" ref={dropdownRef}>
+          <div className="profile-preview" onClick={() => setOpen((s) => !s)}>
+            <span className="profile-name">{adminName || "Admin"}</span>
+            <img src={profileSrc} alt="Profile" className="profile-img" />
+          </div>
+
+          {open && (
+            <div className="profile-dropdown">
+              <Link to="/view-profile" className="dropdown-item" onClick={() => setOpen(false)}>
+                View Profile
+              </Link>
+
+              <div className="dropdown-item logout" onClick={handleLogout}>
+                Logout
+              </div>
+            </div>
+          )}
+        </div>
+         <div className="notification" title="Notifications">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/1827/1827392.png"
+            alt="notifications"
+            className="bell-icon"
+          />
+          <span className="notif-count">3</span>
+        </div>
+      </div>
+    </header>
   );
 }

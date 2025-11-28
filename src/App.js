@@ -9,6 +9,10 @@ import AddCategory from './pages/AddCategory.js';
 import SendNotification from './pages/SendNotification';
 import Advertisement from './pages/Advertisement';  
 import Settings from './pages/Settings';
+import ViewProfile from './pages/ViewProfile.js';
+import UpdateProfile from './pages/UpdateProfile.js'
+
+
 
 
 function App() {
@@ -26,6 +30,11 @@ function App() {
           <Route path="/SendNotification" element={<SendNotification />} />
           <Route path="/advertisement" element={<Advertisement />} /> 
           <Route path="/settings" element={<Settings />} />
+          <Route path="/view-profile" element={<ViewProfile />} />
+          <Route path="/update-profile" element={<UpdateProfile />} />
+
+
+
       </Routes>
     </Router>
   );

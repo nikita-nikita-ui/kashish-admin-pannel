@@ -10,7 +10,7 @@ export default function Login() {
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
-  const LOGIN_URL = `${BASE_URL}/api/admin/login`; 
+  const LOGIN_URL = `${BASE_URL}/api/admin/login`;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -44,7 +44,9 @@ export default function Login() {
       }
 
       localStorage.setItem("authToken", token);
+      localStorage.setItem("admin", JSON.stringify(data.admin)); // save user data
       navigate("/dashboard");
+
     } catch (err) {
       console.error(err);
       setError("Network error. Please check your connection.");

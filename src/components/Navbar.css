@@ -123,7 +123,7 @@
 /* Dropdown */
 .profile-dropdown {
   position: absolute;
-  right: 0;
+  left: 0;
   top: 54px;
   background: #fff;
   width: 180px;
@@ -133,6 +133,7 @@
   overflow: hidden;
   z-index: 2000;
 }
+
 
 .dropdown-item {
   display: block;
@@ -151,4 +152,43 @@
 .dropdown-item.logout {
   color: #ef4444;
   border-top: 1px solid #f1f5f9;
+}
+/* DARK MODE — Navbar */
+.dark-mode .app-navbar {
+  background: #1f1f1f !important;
+  border-bottom: 1px solid #333 !important;
+}
+
+.dark-mode .admin-title {
+  color: white !important;
+}
+
+.dark-mode .bell-icon {
+  filter: invert(1);
+}
+
+.dark-mode .notif-count {
+  background: #ff4d4d !important;
+}
+
+.dark-mode .profile-preview:hover {
+  background: rgba(255,255,255,0.1) !important;
+}
+
+.dark-mode .profile-dropdown {
+  background: #2b2b2b !important;
+  color: white !important;
+}
+
+.dark-mode .dropdown-item {
+  color: white !important;
+}
+
+.dark-mode .dropdown-item:hover {
+  background: rgba(255,255,255,0.08) !important;
+}
+
+.dark-mode .dropdown-item.logout {
+  color: #ff6b6b !important;
+  border-top: 1px solid #444 !important;
 }

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import AdminLayout from "../layouts/AdminLayout";
-import "./BarChart/Orders.css"; // 👈 CSS import
+import "./BarChart/Orders.css"; // CSS import
 
 export default function OrdersPage() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     // Dummy API data
@@ -27,22 +28,40 @@ export default function OrdersPage() {
       });
   }, []);
 
+  // Search Filter
+  const filteredOrders = orders.filter((o) =>
+    Object.values(o)
+      .join(" ")
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase())
+  );
+
   return (
     <AdminLayout>
       <h2 className="page-title">Order Management</h2>
 
+      {/* Search Box */}
+      <div className="search-box">
+        <input
+          type="text"
+          placeholder="Search orders..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+      </div>
+
       {loading ? (
-        <p>Loading orders...</p>
+        <p style={{ color: "white" }}>Loading orders...</p>
       ) : (
         <table className="orders-table">
           <thead>
             <tr>
               <th>Order ID</th>
-              <th>Date/Order placed</th>
+              <th>Date</th>
               <th>Customer</th>
               <th>Amount</th>
               <th>Status</th>
-              <th>Estimated dispatch</th>
+              <th>Dispatch</th>
               <th>Buyer ID</th>
               <th>Seller ID</th>
               <th>Product ID</th>
@@ -51,7 +70,7 @@ export default function OrdersPage() {
             </tr>
           </thead>
           <tbody>
-            {orders.map((o, i) => (
+            {filteredOrders.map((o, i) => (
               <tr key={i}>
                 <td>{o.id}</td>
                 <td>{o.date}</td>

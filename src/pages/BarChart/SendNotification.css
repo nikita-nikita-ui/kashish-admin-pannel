@@ -1,44 +1,69 @@
+/* MAIN CONTAINER */
 .notification-container {
-  width: 80%;
-  max-width: 800px;
-  margin: 30px auto;
-  font-family: Arial, sans-serif;
+  padding: 20px;
+  margin: auto;
+  background: rgb(245, 245, 245);
+  font-family: "Poppins", sans-serif;
 }
 
-.notification-header {
+/* TITLE */
+.page-title {
+  font-size: 22px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: rgb(156, 156, 156);
+}
+
+/* TOP NAV BAR */
+.nav {
+  height: 70px;
+  background-color: #4375af;
   display: flex;
   justify-content: space-between;
+  padding: 0px 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
   align-items: center;
-  background: #0d47a1;
+}
+
+.btn {
+  background-color: #4375af;
   color: white;
-  padding: 10px 20px;
-  border-radius: 6px 6px 0 0;
-}
-
-.done-btn {
-  background: white;
-  color: #0d47a1;
   border: none;
-  padding: 6px 15px;
-  border-radius: 4px;
+  padding: 8px 14px;
+  border-radius: 6px;
   cursor: pointer;
-  font-weight: bold;
+  font-weight: 500;
 }
 
-.form-container {
-  background: #fff;
-  padding: 20px;
-  border: 1px solid #ddd;
+.btn:hover {
+  background-color: #1167c9;
 }
 
+/* FORM SECTION SAME AS ADDCATEGORY */
+.section {
+  margin-bottom: 35px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 18px;
+  background-color: #fff;
+}
+
+/* INPUTS */
 .form-container input,
 .form-container textarea,
 .form-container select {
   width: 100%;
-  padding: 10px;
-  margin: 8px 0;
-  border: 1px solid #bbb;
-  border-radius: 4px;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  background: #fafafa;
+}
+
+textarea {
+  height: 90px;
 }
 
 .row {
@@ -46,36 +71,40 @@
   gap: 10px;
 }
 
+/* PREVIEW BUTTON */
 .preview-btn {
-  background: #1976d2;
+  background: #4a90e2;
   color: white;
+  width: 100%;
+  padding: 12px;
+  margin-top: 14px;
+  border-radius: 6px;
   border: none;
-  padding: 10px 16px;
-  margin-top: 10px;
-  border-radius: 5px;
   cursor: pointer;
+  font-weight: 500;
 }
 
-.final-look {
-  margin: 20px 0 10px;
+.preview-btn:hover {
+  background: #357ac9;
 }
 
+/* PREVIEW CARD */
 .preview-card {
   border: 1px solid #ccc;
-  border-radius: 6px;
-  padding: 15px;
+  border-radius: 12px;
+  padding: 18px;
   background: white;
 }
 
 .preview-header {
   display: flex;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .circle {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: black;
   color: white;
@@ -83,42 +112,102 @@
   align-items: center;
   justify-content: center;
   font-weight: bold;
+  font-size: 16px;
 }
 
 .brand {
   margin-left: 10px;
   font-weight: bold;
+  font-size: 16px;
 }
 
 .time {
   margin-left: 10px;
   color: gray;
+  font-size: 14px;
 }
 
 .preview-content h5 {
   margin: 5px 0;
+  font-size: 17px;
 }
 
 .preview-content p {
   color: #444;
   font-size: 14px;
+  line-height: 20px;
 }
 
 .preview-img {
   width: 100%;
-  margin-top: 10px;
-  border-radius: 6px;
+  margin-top: 12px;
+  border-radius: 10px;
 }
 
+/* CTA BUTTON */
 .cta-btn {
-  display: block;
   width: 100%;
   background: #0d47a1;
   color: white;
-  border: none;
-  padding: 10px;
-  margin-top: 10px;
-  border-radius: 6px;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 8px;
   cursor: pointer;
+  border: none;
   font-weight: bold;
+}
+
+.cta-btn:hover {
+  background: #093b82;
+}
+
+/* ——————————————————— */
+/* ========== DARK MODE ========== */
+/* ——————————————————— */
+
+.dark-mode .notification-container {
+  background: #121212 !important;
+  color: #e0e0e0 !important;
+}
+
+.dark-mode .section {
+  background: #1f1f1f !important;
+  border-color: #333 !important;
+}
+
+.dark-mode .form-container input,
+.dark-mode .form-container textarea,
+.dark-mode .form-container select {
+  background: #2a2a2a !important;
+  color: white !important;
+  border-color: #555 !important;
+}
+
+.dark-mode .preview-card {
+  background: #222 !important;
+  border-color: #444 !important;
+}
+
+.dark-mode .circle {
+  background: white !important;
+  color: black !important;
+}
+
+.dark-mode .btn {
+  background: #444 !important;
+  color: white !important;
+}
+
+.dark-mode .preview-btn {
+  background: #333 !important;
+  color: #eee !important;
+}
+
+.dark-mode .cta-btn {
+  background: #333 !important;
+  color: #fff !important;
+}
+
+.dark-mode .nav {
+  background-color: #1c3a5c !important;
 }

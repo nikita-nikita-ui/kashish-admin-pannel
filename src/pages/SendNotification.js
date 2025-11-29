@@ -20,12 +20,11 @@ export default function SendNotification() {
     navigate("/dashboard"); 
   };
 
-
   return (
     <div className="notification-container">
       <div className="notification-header">
         <h3>Send Notification</h3>
-      <button className="done-btn" onClick={handleDone}>Done</button>
+        <button className="done-btn" onClick={handleDone}>Done</button>
       </div>
 
       <div className="form-container">
@@ -72,17 +71,18 @@ export default function SendNotification() {
 
       <div className="preview-card">
         <div className="preview-header">
-          <span className="circle">k</span>
+          <span className="circle">K</span>
           <span className="brand">kulstylers</span>
-          <span className="time">• 2m</span>
+          <span className="time">• Just now</span>
         </div>
 
         <div className="preview-content">
           <h5>{title || "New and classy Top wear"}</h5>
           <p>
             {message ||
-              "Men solid polo neck Polyester T-Shirt starting from Rs. 259/-, Limited Stock Available. Buy now!"}
+              "Men solid polo neck Polyester T-Shirt starting from Rs. 259/-. Limited Stock Available!"}
           </p>
+
           {image && <img src={image} alt="preview" className="preview-img" />}
         </div>
 

@@ -122,3 +122,57 @@ input[type="file"] {
 .done-btn:hover {
   background-color: #00337a;
 }
+
+/* ========================= DARK MODE ========================= */
+
+.dark-mode.advertisement-container {
+  background-color: #121212 !important;
+  color: #e0e0e0 !important;
+}
+
+.dark-mode .advertisement-header h2 {
+  color: #b0c4ff !important;
+}
+
+.dark-mode .advertisement-row {
+  background: #1f1f1f !important;
+  border-color: #333 !important;
+  color: #e0e0e0 !important;
+}
+
+.dark-mode .advertisement-row.header {
+  background: #222 !important;
+  color: #fff !important;
+}
+
+.dark-mode .upload-box {
+  background-color: #222 !important;
+  border: 2px dashed #555 !important;
+}
+
+.dark-mode .upload-icon {
+  color: #ccc !important;
+}
+
+.dark-mode .target-btn {
+  background-color: #444 !important;
+  color: #fff !important;
+}
+
+.dark-mode .done-btn {
+  background-color: #333 !important;
+  color: #fff !important;
+}
+
+.dark-mode .done-btn:hover {
+  background-color: #555 !important;
+}
+
+.dark-mode .back-btn {
+  background-color: #444 !important;
+  color: #fff !important;
+}
+
+.dark-mode .back-btn:hover {
+  background-color: #666 !important;
+}

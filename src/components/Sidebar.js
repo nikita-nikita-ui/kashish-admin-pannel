@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-// ✅ Import icons from react-icons
 import {
   FaTachometerAlt,
   FaUsers,
@@ -13,170 +12,62 @@ import {
   FaBell,
 } from "react-icons/fa";
 
+import "./Sidebar.css";
+
 export default function Sidebar() {
   return (
-    <div
-      style={{
-        width: "220px",
-        // background: "##0EA0E9FF",
-        color: "black",
-        height: "100vh",
-        paddingTop: "20px",
-        position: "fixed",
-        borderRight: "1px solid #F6F8F9FF",
-        background: "#B6CCD7",
-      }}
-    >
-      <h2 style={{ textAlign: "center", marginBottom: "30px",borderBottom:"4px solid #F6F8F9FF" }}>Admin Panel</h2>
-      <ul style={{ listStyle: "none", padding: 0 }}>
-        <li
-          style={{
-            padding: "10px 20px",
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-            borderBottom: "3px solid #F6F8F9FF",
-          }}
-        >
-          <FaTachometerAlt />{" "}
-          <Link
-            to="/dashboard"
-            style={{ color: "black", textDecoration: "none", }}
-          >
-            Dashboard
-          </Link>
-        </li>
-        <li
-          style={{
-            padding: "18px 20px",
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-            borderBottom: "3px solid #F6F8F9FF",
-            
-          }}
-        >
-          <FaUsers />{" "}
-          <Link to="/users" style={{ color: "black", textDecoration: "none" ,fontSize:"14px"}}>
-            Customer Management
-          </Link>
-        </li>
-        <li
-          style={{
-            padding: "18px 20px",
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-            borderBottom: "3px solid #F6F8F9FF",
-          }}
-        >
-          <FaUserTie />
-  <Link to="/Seller" style={{ color: "black", textDecoration: "none" ,fontSize:"14px" }}>
-    Seller Management
-  </Link>
-        </li>
-        <li
-          style={{
-            padding: "18px 20px",
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-            borderBottom: "3px solid #F6F8F9FF",
-          }}
-        >
-          <FaShoppingCart />{" "}
-          <Link to="/orders" style={{ color: "black", textDecoration: "none" ,fontSize:"14px" }}>
-            Order Management
-          </Link>
-        </li>
-        <li
-          style={{
-            padding: "18px 20px",
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-            borderBottom: "3px solid #F6F8F9FF",
-          }}
-        >
-          <FaTicketAlt />{" "}
-          <Link to="" style={{ color: "black", textDecoration: "none" ,fontSize:"14px" }}>
-            Coupon Management
-          </Link>
-        </li>
-        <li
-          style={{
-            padding: "18px 20px",
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-            borderBottom: "3px solid #F6F8F9FF",
+    <div className="sidebar">
+      <h2 className="sidebar-title">Admin Panel</h2>
 
-          }}
-        >
-          <FaCertificate />{" "}
-          <Link to="" style={{ color: "black", textDecoration: "none" ,fontSize:"14px"}}>
-            Kalkideals Certified Management
-          </Link>
+      <ul>
+        <li className="sidebar-item">
+          <FaTachometerAlt />
+          <Link to="/dashboard">Dashboard</Link>
         </li>
-        <li
-          style={{
-            padding: "18px 20px",
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-            borderBottom: "3px solid #F6F8F9FF",
-          }}
-        >
-          <FaAd />{""}
-          <Link to="/Advertisement" style={{ color: "black", textDecoration: "none" ,fontSize:"14px" }}>
-            Advertisement
-          </Link>
+
+        <li className="sidebar-item">
+          <FaUsers />
+          <Link to="/users">Customer Management</Link>
         </li>
-        <li
-  style={{
-    padding: "18px 20px",
-    display: "flex",
-    alignItems: "center",
-    gap: "10px",
-    borderBottom:"3px solid #F6F8F9FF",
-  }}
->
-  <FaFolderPlus />
-  <Link
-    to="/AddCategory"
-    style={{ color: "black", textDecoration: "none" ,fontSize:"14px" }}
-  >
-    Add Category
-  </Link>
-</li>
-        <li
-          style={{
-            padding: "18px 20px",
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-            borderBottom: "3px solid #F6F8F9FF",
-          }}
-        >
-          <FaCog />{" "}
-          <Link to="/Settings" style={{ color: "black", textDecoration: "none" ,fontSize:"14px" }}>
-            Settings
-          </Link>
+
+        <li className="sidebar-item">
+          <FaUserTie />
+          <Link to="/Seller">Seller Management</Link>
         </li>
-        <li
-          style={{
-            padding: "18px 20px",
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-            borderBottom: "3px solid #F6F8F9FF",
-            
-          }}
-        >
-          <FaBell />{" "}
-          <Link to="/SendNotification" style={{ color: "black", textDecoration: "none" ,fontSize:"14px" }}>
-            Send Notification
-          </Link>
+
+        <li className="sidebar-item">
+          <FaShoppingCart />
+          <Link to="/orders">Order Management</Link>
+        </li>
+
+        <li className="sidebar-item">
+          <FaTicketAlt />
+          <Link to="">Coupon Management</Link>
+        </li>
+
+        <li className="sidebar-item">
+          <FaCertificate />
+          <Link to="">Kalkideals Certified Management</Link>
+        </li>
+
+        <li className="sidebar-item">
+          <FaAd />
+          <Link to="/Advertisement">Advertisement</Link>
+        </li>
+
+        <li className="sidebar-item">
+          <FaFolderPlus />
+          <Link to="/AddCategory">Add Category</Link>
+        </li>
+
+        <li className="sidebar-item">
+          <FaCog />
+          <Link to="/Settings">Settings</Link>
+        </li>
+
+        <li className="sidebar-item">
+          <FaBell />
+          <Link to="/SendNotification">Send Notification</Link>
         </li>
       </ul>
     </div>

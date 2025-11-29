@@ -224,7 +224,7 @@ export default function AddCategory() {
   );
 
   return (
-    <div className="add-category-container">
+  <div className={`add-category-container ${localStorage.getItem("darkMode") === "true" ? "dark-mode" : ""}`}>
       <h2 className="page-title">Manage Category</h2>
       <div className="nav">
         <h3>Add Category</h3>

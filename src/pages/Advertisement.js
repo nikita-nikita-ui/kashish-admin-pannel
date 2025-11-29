@@ -26,7 +26,7 @@ const Advertisement = () => {
   };
 
   return (
-    <div className="advertisement-container">
+    <div className={`advertisement-container ${localStorage.getItem("darkMode") === "true" ? "dark-mode" : ""}`}>
       {/* Header with Back button on the right */}
       <div className="advertisement-header">
         <h2>Advertisement (Home Screen)</h2>

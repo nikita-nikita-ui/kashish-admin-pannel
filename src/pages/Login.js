@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./BarChart/Login.css";
 import { BASE_URL } from "../api/BaseUrl";
@@ -10,7 +10,14 @@ export default function Login() {
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
-  const LOGIN_URL = `${BASE_URL}/api/admin/login`;
+
+  // ✅ Redirect if already logged in
+  useEffect(() => {
+    const token = localStorage.getItem("access_token");
+    if (token) {
+      navigate("/dashboard");
+    }
+  }, [navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -18,7 +25,7 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const res = await fetch(LOGIN_URL, {
+      const res = await fetch(`${BASE_URL}/api/admin/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
@@ -36,6 +43,7 @@ export default function Login() {
         return;
       }
 
+      // ✅ Save token and admin info
       const token = data.token || data.access_token;
       if (!token) {
         setError("Login succeeded but token not returned by API.");
@@ -43,10 +51,11 @@ export default function Login() {
         return;
       }
 
-      localStorage.setItem("authToken", token);
-      localStorage.setItem("admin", JSON.stringify(data.admin)); // save user data
-      navigate("/dashboard");
+      localStorage.setItem("access_token", token); // <-- matches PrivateRoute
+      localStorage.setItem("admin", JSON.stringify(data.admin));
 
+      // ✅ Redirect to dashboard
+      navigate("/dashboard");
     } catch (err) {
       console.error(err);
       setError("Network error. Please check your connection.");
@@ -56,7 +65,6 @@ export default function Login() {
 
   return (
     <div className="login-page">
-      {/* Error message at top center */}
       {error && <h2 className="error-top-message">{error}</h2>}
 
       <div className="login-container">
@@ -88,7 +96,7 @@ export default function Login() {
             <button type="submit" className="login-btn" disabled={loading}>
               {loading ? "Logging in..." : "Login"}
             </button>
-            <a>Forget Password</a>
+            <a href="#">Forget Password</a>
           </form>
         </div>
       </div>

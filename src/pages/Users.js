@@ -7,6 +7,8 @@ export default function Users() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const [search, setSearch] = useState(""); // ✅ NEW
+
   useEffect(() => {
     fetch(`${BASE_URL}/api/admin/Customers`)
       .then((res) => res.json())
@@ -34,12 +36,33 @@ export default function Users() {
       });
   }, []);
 
+  // ✅ FILTER USERS
+  const filteredUsers = users.filter((u) => {
+    const text = search.toLowerCase();
+    return (
+      u.name.toLowerCase().includes(text) ||
+      u.email.toLowerCase().includes(text) ||
+      u.mobile.toLowerCase().includes(text) ||
+      u.gender.toLowerCase().includes(text) ||
+      u.address.toLowerCase().includes(text) ||
+      u.dob.toLowerCase().includes(text) ||
+      u.status.toLowerCase().includes(text) ||
+      u.id.toString().includes(text)
+    );
+  });
+
   return (
     <AdminLayout>
       <h2 className="page-title">Customer Management</h2>
 
+      {/* ✅ SEARCH BOX */}
       <div className="search-box">
-        <input type="text" placeholder="Search customers" />
+        <input
+          type="text"
+          placeholder="Search customers"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
       </div>
 
       {loading ? (
@@ -62,7 +85,7 @@ export default function Users() {
             </tr>
           </thead>
           <tbody>
-            {users.map((u) => (
+            {filteredUsers.map((u) => (
               <tr key={u.id}>
                 <td>{u.id}</td>
                 <td>{u.name}</td>

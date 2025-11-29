@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   BarChart,
   Bar,
@@ -12,8 +12,9 @@ import {
 } from "recharts";
 import Costumers from "../components/Costumers";
 import AdminLayout from "../layouts/AdminLayout";
+import axios from "axios";
 
-// Dummy data
+// Dummy bar data (unchanged)
 const barData = [
   { name: "Jan", orders: 400 },
   { name: "Feb", orders: 300 },
@@ -22,17 +23,54 @@ const barData = [
   { name: "May", orders: 700 },
 ];
 
-const pieData1 = [
-  { name: "Active Buyers", value: 62 },
-  { name: "Inactive Buyers", value: 38 },
-];
-
-const pieData2 = [
-  { name: "Active Sellers", value: 52 },
-  { name: "Inactive Sellers", value: 48 },
-];
-
 const Dashboard = () => {
+  const [totalBuyers, setTotalBuyers] = useState(0);
+  const [totalSellers, setTotalSellers] = useState(0);
+
+  const token = localStorage.getItem("access_token");
+  const baseURL = "https://kalkideals.com";
+
+  useEffect(() => {
+    fetchBuyers();
+    fetchSellers();
+  }, []);
+
+  // ---------------------- BUYERS API ----------------------
+  const fetchBuyers = async () => {
+    try {
+      const res = await axios.get(
+        `https://kalkideals.com/api/admin/Customers`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      setTotalBuyers(res.data?.customers?.length || 0);
+    } catch (error) {
+      console.error("Buyers API Error:", error);
+    }
+  };
+
+  // ---------------------- SELLERS API ----------------------
+  const fetchSellers = async () => {
+    try {
+      const res = await axios.get(
+        `${baseURL}/api/admin/Sellers`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      setTotalSellers(res.data?.sellers?.length || 0);
+    } catch (error) {
+      console.error("Sellers API Error:", error);
+    }
+  };
+
   return (
     <AdminLayout>
       {/* Top Cards */}
@@ -44,13 +82,13 @@ const Dashboard = () => {
           justifyContent: "space-around",
         }}
       >
-        <Costumers title={"Total Buyers"} qty={62} />
-        <Costumers title={"Total Sellers"} qty={52} />
+        <Costumers title={"Total Buyers"} qty={totalBuyers} />
+        <Costumers title={"Total Sellers"} qty={totalSellers} />
         <Costumers title={"Pending Orders"} qty={1192} />
         <Costumers title={"Total Orders"} qty={5692} />
       </div>
 
-      {/* Charts Row */}
+      {/* PieCharts */}
       <div
         style={{
           display: "grid",
@@ -59,10 +97,12 @@ const Dashboard = () => {
           marginBottom: "20px",
         }}
       >
-        {/* PieCharts */}
         <PieChart width={400} height={300}>
           <Pie
-            data={pieData1}
+            data={[
+              { name: "Active Buyers", value: totalBuyers },
+              { name: "Inactive Buyers", value: 100 - totalBuyers },
+            ]}
             dataKey="value"
             nameKey="name"
             cx="50%"
@@ -76,7 +116,10 @@ const Dashboard = () => {
 
         <PieChart width={400} height={300}>
           <Pie
-            data={pieData2}
+            data={[
+              { name: "Active Sellers", value: totalSellers },
+              { name: "Inactive Sellers", value: 100 - totalSellers },
+            ]}
             dataKey="value"
             nameKey="name"
             cx="50%"
@@ -153,4 +196,3 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
-

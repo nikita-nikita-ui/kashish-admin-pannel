@@ -1,0 +1,119 @@
+.coupon-page {
+  width: 100%;
+  /* margin: auto; */
+  /* padding-top: 30px; */
+  /* border: 2px solid black; */
+}
+.heading{
+    background: blue;
+    color: white;
+    padding: 10px 10px;
+}
+
+/* Input row */
+.input-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  /* gap: 20px; */
+  /* flex-wrap: nowrap; */
+  /* margin-bottom: 40px; */
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: none;
+  /* border: 2px solid black; */
+  /* border-radius: 20px; */
+  /* padding: 5px 5px; */
+  /* min-width: 170px; */
+}
+
+.box label {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.box input {
+  /* border: 2px solid #bcbcbc; */
+  padding: 5px;
+  border-radius: 10px;
+}
+
+/* Create button box */
+.create-btn-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width:10px;
+}
+
+.create-btn-box button {
+  background: #007bff;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+}
+
+/* Title */
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+/* Coupon list */
+.generated-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.generated-item {
+  background: white;
+  border: 2px solid black;
+  border-radius: 15px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 450px;
+}
+
+/* Coupon Text */
+.coupon-text {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Green tick when copied */
+.tick {
+  font-size: 22px;
+  color: #00c851;
+  margin-left: 8px;
+}
+
+/* Buttons */
+.copy-btn {
+  background: #3ca8ff;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.delete-btn {
+  background: #e5e5e5;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}

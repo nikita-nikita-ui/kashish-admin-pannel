@@ -69,6 +69,10 @@ export default function Sidebar() {
           <FaBell />
           <Link to="/SendNotification">Send Notification</Link>
         </li>
+        <li className="sidebar-item">
+          <FaBell />
+          <Link to="/cupon-code">Cupon Code</Link>
+        </li>
       </ul>
     </div>
   );

@@ -12,6 +12,7 @@ import Settings from './pages/Settings';
 import ViewProfile from './pages/ViewProfile';
 import UpdateProfile from './pages/UpdateProfile';
 import OrderTracking from './pages/OrderTracking';
+import CouponCode from './pages/CouponCode';
 
 //  PrivateRoute component
 function PrivateRoute({ children }) {
@@ -98,6 +99,11 @@ function App() {
          <Route path="/order-tracking" element={
           <PrivateRoute>
             <OrderTracking />
+          </PrivateRoute>
+         } />
+         <Route path="/cupon-code" element={
+          <PrivateRoute>
+            <CouponCode/>
           </PrivateRoute>
          } />
       </Routes>

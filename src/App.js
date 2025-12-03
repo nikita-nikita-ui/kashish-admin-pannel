@@ -13,6 +13,7 @@ import ViewProfile from './pages/ViewProfile';
 import UpdateProfile from './pages/UpdateProfile';
 import OrderTracking from './pages/OrderTracking';
 import CouponCode from './pages/CouponCode';
+import KalkiCertified from './pages/KalkiCertified';
 
 //  PrivateRoute component
 function PrivateRoute({ children }) {
@@ -106,6 +107,12 @@ function App() {
             <CouponCode/>
           </PrivateRoute>
          } />
+           <Route path="/kalki-certified" element={
+          <PrivateRoute>
+            <KalkiCertified/>
+          </PrivateRoute>
+         } />
+
       </Routes>
     </Router>
   );

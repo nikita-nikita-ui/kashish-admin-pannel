@@ -40,14 +40,15 @@ export default function Sidebar() {
           <Link to="/orders">Order Management</Link>
         </li>
 
+        
         <li className="sidebar-item">
           <FaTicketAlt />
-          <Link to="">Coupon Management</Link>
+          <Link to="/cupon-code">Cupon Management</Link>
         </li>
 
         <li className="sidebar-item">
           <FaCertificate />
-          <Link to="">Kalkideals Certified Management</Link>
+          <Link to="/kalki-certified">Kalkideals Certified Management</Link>
         </li>
 
         <li className="sidebar-item">
@@ -68,10 +69,6 @@ export default function Sidebar() {
         <li className="sidebar-item">
           <FaBell />
           <Link to="/SendNotification">Send Notification</Link>
-        </li>
-        <li className="sidebar-item">
-          <FaBell />
-          <Link to="/cupon-code">Cupon Code</Link>
         </li>
       </ul>
     </div>

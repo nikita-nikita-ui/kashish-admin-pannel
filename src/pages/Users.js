@@ -6,8 +6,7 @@ import { BASE_URL } from "../api/BaseUrl";
 export default function Users() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  const [search, setSearch] = useState(""); // ✅ NEW
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     fetch(`${BASE_URL}/api/admin/Customers`)
@@ -36,7 +35,7 @@ export default function Users() {
       });
   }, []);
 
-  // ✅ FILTER USERS
+  //  FILTER USERS
   const filteredUsers = users.filter((u) => {
     const text = search.toLowerCase();
     return (
@@ -51,11 +50,51 @@ export default function Users() {
     );
   });
 
+  //  DELETE USER
+  const deleteUser = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this account?")) return;
+
+    try {
+      const res = await fetch(`${BASE_URL}/api/admin/DeleteCustomer/${id}`, {
+        method: "DELETE",
+      });
+
+      const data = await res.json();
+      if (data.status) {
+        alert("User deleted successfully");
+        setUsers(users.filter((u) => u.id !== id));
+      } else {
+        alert("Failed to delete user");
+      }
+    } catch (err) {
+      console.error("Delete error:", err);
+      alert("Failed to delete user");
+    }
+  };
+
+  // -------------------------------------------
+  // 🟦 FUNCTIONALITY — SAVE (VIEW HISTORY)
+  // -------------------------------------------
+
+  const viewSearchHistory = (id) => {
+    alert(`Search history loaded for User ID: ${id}`);
+    // Example:
+    // fetch(`${BASE_URL}/api/admin/searchHistory/${id}`)
+  };
+
+  const viewReturnHistory = (id) => {
+    alert(`Return history loaded for User ID: ${id}`);
+  };
+
+  const viewOrderHistory = (id) => {
+    alert(`Order history loaded for User ID: ${id}`);
+  };
+
   return (
     <AdminLayout>
       <h2 className="page-title">Customer Management</h2>
 
-      {/* ✅ SEARCH BOX */}
+      {/*  SEARCH BOX */}
       <div className="search-box">
         <input
           type="text"
@@ -84,6 +123,7 @@ export default function Users() {
               <th>Delete Account</th>
             </tr>
           </thead>
+
           <tbody>
             {filteredUsers.map((u) => (
               <tr key={u.id}>
@@ -94,10 +134,27 @@ export default function Users() {
                 <td>{u.mobile}</td>
                 <td>{u.email}</td>
                 <td>{u.address}</td>
-                <td><button className="btn save">Save</button></td>
-                <td><button className="btn save">Save</button></td>
-                <td><button className="btn save">Save</button></td>
-                <td><button className="btn delete">Delete</button></td>
+
+                <td>
+                  <button className="btn save" onClick={() => viewSearchHistory(u.id)}>
+                    Save
+                  </button>
+                </td>
+                <td>
+                  <button className="btn save" onClick={() => viewReturnHistory(u.id)}>
+                    Save
+                  </button>
+                </td>
+                <td>
+                  <button className="btn save" onClick={() => viewOrderHistory(u.id)}>
+                    Save
+                  </button>
+                </td>
+                <td>
+                  <button className="btn delete" onClick={() => deleteUser(u.id)}>
+                    Delete
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>

@@ -12,7 +12,6 @@ export default function OrdersPage() {
 
 
   useEffect(() => {
-    // Dummy API data
     fetch("https://jsonplaceholder.typicode.com/posts")
       .then((res) => res.json())
       .then((data) => {

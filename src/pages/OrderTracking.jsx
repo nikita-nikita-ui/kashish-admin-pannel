@@ -1,12 +1,19 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { FaArrowLeft } from "react-icons/fa";
 import "./BarChart/OrderTracking.css";
 
 export default function OrderManage() {
   const [status, setStatus] = useState("Order placed");
   const [reason, setReason] = useState("");
+  const navigate = useNavigate();
 
   return (
+    
     <div className="manage-page">
+       <button className="back-btn" onClick={() => navigate(-1)}>
+        <FaArrowLeft /> Back
+      </button>
 
       <h2 className="heading">Order Tracking</h2>
 

@@ -6,7 +6,6 @@ import { BASE_URL } from "../api/BaseUrl";
 export default function Sellers() {
   const [sellers, setSellers] = useState([]);
   const [loading, setLoading] = useState(true);
-
   const [search, setSearch] = useState("");
 
   useEffect(() => {
@@ -34,7 +33,7 @@ export default function Sellers() {
       });
   }, []);
 
-  // FILTER SEARCH
+  // 🔍 FILTER SEARCH
   const filteredSellers = sellers.filter((s) => {
     const text = search.toLowerCase();
     return (
@@ -49,11 +48,58 @@ export default function Sellers() {
     );
   });
 
+  // ======================================================
+  //   BUTTON FUNCTIONALITIES
+  // ======================================================
+
+  // 📌 DELETE SELLER
+  const deleteSeller = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this seller?")) return;
+
+    try {
+      const res = await fetch(`${BASE_URL}/api/admin/DeleteSeller/${id}`, {
+        method: "DELETE",
+      });
+
+      const data = await res.json();
+      if (data.status) {
+        alert("Seller deleted successfully");
+        setSellers(sellers.filter((s) => s.id !== id));
+      } else {
+        alert("Failed to delete seller");
+      }
+    } catch (err) {
+      console.error("Delete error:", err);
+      alert("Failed to delete seller");
+    }
+  };
+
+  // 📌 LISTED PRODUCTS
+  const viewListedProducts = (id) => {
+    alert(`Fetching listed products for Seller ID: ${id}`);
+    // Example:
+    // fetch(`${BASE_URL}/api/admin/seller/products/${id}`)
+  };
+
+  // 📌 ORDER MANAGEMENT
+  const viewOrderManagement = (id) => {
+    alert(`Fetching order management for Seller ID: ${id}`);
+    // Example:
+    // fetch(`${BASE_URL}/api/admin/seller/orders/${id}`)
+  };
+
+  // 📌 PENDING REQUESTS
+  const viewPendingRequests = (id) => {
+    alert(`Fetching pending requests for Seller ID: ${id}`);
+    // Example:
+    // fetch(`${BASE_URL}/api/admin/seller/pending/${id}`)
+  };
+
   return (
     <AdminLayout>
       <h2 className="page-title">Seller Management</h2>
 
-      {/* SEARCH BOX */}
+      {/* 🔍 SEARCH BOX */}
       <div className="search-box">
         <input
           type="text"
@@ -83,6 +129,7 @@ export default function Sellers() {
               <th>Delete Account</th>
             </tr>
           </thead>
+
           <tbody>
             {filteredSellers.map((s) => (
               <tr key={s.id}>
@@ -94,10 +141,46 @@ export default function Sellers() {
                 <td>{s.email}</td>
                 <td>{s.address}</td>
                 <td>{s.status}</td>
-                <td><button className="btn save">Save</button></td>
-                <td><button className="btn save">Save</button></td>
-                <td><button className="btn save">Save</button></td>
-                <td><button className="btn delete">Delete</button></td>
+
+                {/* Listed Products */}
+                <td>
+                  <button
+                    className="btn save"
+                    onClick={() => viewListedProducts(s.id)}
+                  >
+                    View
+                  </button>
+                </td>
+
+                {/* Order Management */}
+                <td>
+                  <button
+                    className="btn save"
+                    onClick={() => viewOrderManagement(s.id)}
+                  >
+                    View
+                  </button>
+                </td>
+
+                {/* Pending */}
+                <td>
+                  <button
+                    className="btn save"
+                    onClick={() => viewPendingRequests(s.id)}
+                  >
+                    View
+                  </button>
+                </td>
+
+                {/* Delete */}
+                <td>
+                  <button
+                    className="btn delete"
+                    onClick={() => deleteSeller(s.id)}
+                  >
+                    Delete
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>

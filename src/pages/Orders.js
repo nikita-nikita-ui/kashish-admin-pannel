@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import AdminLayout from "../layouts/AdminLayout";
-import "./BarChart/Orders.css"; // CSS import
+import "./BarChart/Orders.css";
 import { useNavigate } from "react-router-dom";
 
 export default function OrdersPage() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
+  const [filterStatus, setFilterStatus] = useState(""); // status filter
 
   const navigate = useNavigate();
-
 
   useEffect(() => {
     fetch("https://jsonplaceholder.typicode.com/posts")
@@ -18,7 +18,7 @@ export default function OrdersPage() {
         const formatted = data.slice(0, 5).map((o, i) => ({
           id: "E2454" + i,
           date: "29-10-2020",
-          customer: ["Binod", "Vineet", "Ajay", "Alankhe", "Yash"][i],
+          customer: ["Binod", "Vineet", "Ajay", "Alankhe", "Arjun"][i],
           amount: 600,
           status: ["Out for delivery", "Shipped", "Confirmed", "Processing", "Out for delivery"][i],
           exp: "30-10-2020",
@@ -31,19 +31,27 @@ export default function OrdersPage() {
       });
   }, []);
 
-  // Search Filter
-  const filteredOrders = orders.filter((o) =>
-    Object.values(o)
-      .join(" ")
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase())
-  );
+  // Filter table based on search and box selection
+  const filteredOrders = orders
+    .filter((o) =>
+      Object.values(o)
+        .join(" ")
+        .toLowerCase()
+        .includes(searchTerm.toLowerCase())
+    )
+    .filter((o) => {
+      if (!filterStatus) return true;
+      if (filterStatus === "Pending") return o.status === "Out for delivery";
+      if (filterStatus === "Cancelled") return o.status === "Cancelled";
+      if (filterStatus === "Processing") return o.status === "Processing";
+      if (filterStatus === "New") return o.status === "Confirmed";
+      return true;
+    });
 
   return (
     <AdminLayout>
       <h2 className="page-title">Order Management</h2>
 
-      {/* Search Box */}
       <div className="search-box">
         <input
           type="text"
@@ -52,13 +60,24 @@ export default function OrdersPage() {
           onChange={(e) => setSearchTerm(e.target.value)}
         />
       </div>
+
+      {/* Clickable Boxes */}
       <div className="container">
-        <div className="box"> Pending Orders
-          (No Action taken
-          by seller)</div>
-        <div className="box"> Cancelled Orders</div>
-        <div className="box">Processing Orders</div>
-        <div className="box">New Orders</div>
+        {[
+          { label: "Pending Orders", status: "Pending" },
+          { label: "Cancelled Orders", status: "Cancelled" },
+          { label: "Processing Orders", status: "Processing" },
+          { label: "New Orders", status: "New" },
+          { label: "All Orders", status: "" },
+        ].map((box) => (
+          <button
+            key={box.status || "all"}
+            className={`box ${filterStatus === box.status ? "selected" : ""}`}
+            onClick={() => setFilterStatus(box.status)}
+          >
+            {box.label}
+          </button>
+        ))}
       </div>
 
       {loading ? (
@@ -93,7 +112,7 @@ export default function OrdersPage() {
                 <td>{o.sellerId}</td>
                 <td>{o.productId}</td>
                 <td><button className="btn save">See</button></td>
-                <td><button className="btn manage" onClick={()=> navigate("/order-tracking")} >Manage</button></td>
+                <td><button className="btn manage" onClick={() => navigate("/order-tracking")} >Manage</button></td>
               </tr>
             ))}
           </tbody>

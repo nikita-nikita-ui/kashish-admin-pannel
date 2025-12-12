@@ -97,21 +97,29 @@
   display: flex;
   justify-content: space-around;
   align-items: center;
-
+  flex-wrap: wrap;
+  margin-top: 30px;
 }
 
 .box {
   border: 1.5px solid black;
   width: 12vw;
   height: 12vh;
-  margin: 50px;
+  margin: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: bold;
   border-radius: 12%;
   font-size: larger;
+  background-color: rgb(103, 103, 240) !important;
+  color: white;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
-.container :hover{
-  background-color: rgb(79, 79, 255);
+
+.box:hover {
+  background-color: rgb(60, 60, 230) !important;
+  transform: scale(1.05);
 }

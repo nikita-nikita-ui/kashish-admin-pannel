@@ -29,13 +29,10 @@ export default function Users() {
         }
         setLoading(false);
       })
-      .catch((err) => {
-        console.error("Failed to fetch users:", err);
-        setLoading(false);
-      });
+      .catch(() => setLoading(false));
   }, []);
 
-  //  FILTER USERS
+  // FILTER SEARCH
   const filteredUsers = users.filter((u) => {
     const text = search.toLowerCase();
     return (
@@ -50,7 +47,7 @@ export default function Users() {
     );
   });
 
-  //  DELETE USER
+  // DELETE USER
   const deleteUser = async (id) => {
     if (!window.confirm("Are you sure you want to delete this account?")) return;
 
@@ -58,8 +55,8 @@ export default function Users() {
       const res = await fetch(`${BASE_URL}/api/admin/DeleteCustomer/${id}`, {
         method: "DELETE",
       });
-
       const data = await res.json();
+
       if (data.status) {
         alert("User deleted successfully");
         setUsers(users.filter((u) => u.id !== id));
@@ -67,34 +64,19 @@ export default function Users() {
         alert("Failed to delete user");
       }
     } catch (err) {
-      console.error("Delete error:", err);
       alert("Failed to delete user");
     }
   };
 
-  // -------------------------------------------
-  // 🟦 FUNCTIONALITY — SAVE (VIEW HISTORY)
-  // -------------------------------------------
-
-  const viewSearchHistory = (id) => {
-    alert(`Search history loaded for User ID: ${id}`);
-    // Example:
-    // fetch(`${BASE_URL}/api/admin/searchHistory/${id}`)
-  };
-
-  const viewReturnHistory = (id) => {
-    alert(`Return history loaded for User ID: ${id}`);
-  };
-
-  const viewOrderHistory = (id) => {
-    alert(`Order history loaded for User ID: ${id}`);
-  };
+  // HISTORY VIEWS
+  const viewSearchHistory = (id) => alert(`Search history loaded: ${id}`);
+  const viewReturnHistory = (id) => alert(`Return history loaded: ${id}`);
+  const viewOrderHistory = (id) => alert(`Order history loaded: ${id}`);
 
   return (
     <AdminLayout>
       <h2 className="page-title">Customer Management</h2>
 
-      {/*  SEARCH BOX */}
       <div className="search-box">
         <input
           type="text"
@@ -107,58 +89,83 @@ export default function Users() {
       {loading ? (
         <p>Loading users...</p>
       ) : (
-        <table className="users-table">
-          <thead>
-            <tr>
-              <th>Buyer ID</th>
-              <th>Buyer Name</th>
-              <th>DOB</th>
-              <th>Gender</th>
-              <th>Mob. No.</th>
-              <th>Email</th>
-              <th>Address</th>
-              <th>Search History</th>
-              <th>Return History</th>
-              <th>Order History</th>
-              <th>Delete Account</th>
-            </tr>
-          </thead>
+        <>
+          {/* DESKTOP + TABLET TABLE */}
+          <div className="table-wrapper">
+            <table className="users-table">
+              <thead>
+                <tr>
+                  <th>Buyer ID</th>
+                  <th>Buyer Name</th>
+                  <th>DOB</th>
+                  <th>Gender</th>
+                  <th>Mob. No.</th>
+                  <th>Email</th>
+                  <th>Address</th>
+                  <th>Search History</th>
+                  <th>Return History</th>
+                  <th>Order History</th>
+                  <th>Delete Account</th>
+                </tr>
+              </thead>
 
-          <tbody>
-            {filteredUsers.map((u) => (
-              <tr key={u.id}>
-                <td>{u.id}</td>
-                <td>{u.name}</td>
-                <td>{u.dob}</td>
-                <td>{u.gender}</td>
-                <td>{u.mobile}</td>
-                <td>{u.email}</td>
-                <td>{u.address}</td>
+              <tbody>
+                {filteredUsers.map((u) => (
+                  <tr key={u.id}>
+                    <td>{u.id}</td>
+                    <td>{u.name}</td>
+                    <td>{u.dob}</td>
+                    <td>{u.gender}</td>
+                    <td>{u.mobile}</td>
+                    <td>{u.email}</td>
+                    <td>{u.address}</td>
+                    <td>
+                      <button className="btn save" onClick={() => viewSearchHistory(u.id)}>
+                        Save
+                      </button>
+                    </td>
+                    <td>
+                      <button className="btn save" onClick={() => viewReturnHistory(u.id)}>
+                        Save
+                      </button>
+                    </td>
+                    <td>
+                      <button className="btn save" onClick={() => viewOrderHistory(u.id)}>
+                        Save
+                      </button>
+                    </td>
+                    <td>
+                      <button className="btn delete" onClick={() => deleteUser(u.id)}>
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-                <td>
-                  <button className="btn save" onClick={() => viewSearchHistory(u.id)}>
-                    Save
-                  </button>
-                </td>
-                <td>
-                  <button className="btn save" onClick={() => viewReturnHistory(u.id)}>
-                    Save
-                  </button>
-                </td>
-                <td>
-                  <button className="btn save" onClick={() => viewOrderHistory(u.id)}>
-                    Save
-                  </button>
-                </td>
-                <td>
-                  <button className="btn delete" onClick={() => deleteUser(u.id)}>
-                    Delete
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          {/* MOBILE CARDS */}
+          {filteredUsers.map((u) => (
+            <div className="user-card" key={u.id}>
+              <h3>{u.name} (ID: {u.id})</h3>
+
+              <p><strong>DOB:</strong> {u.dob}</p>
+              <p><strong>Gender:</strong> {u.gender}</p>
+              <p><strong>Mobile:</strong> {u.mobile}</p>
+              <p><strong>Email:</strong> {u.email}</p>
+              <p><strong>Address:</strong> {u.address}</p>
+              <p><strong>Status:</strong> {u.status}</p>
+
+              <div className="btn-row">
+                <button className="btn save" onClick={() => viewSearchHistory(u.id)}>Search History</button>
+                <button className="btn save" onClick={() => viewReturnHistory(u.id)}>Return History</button>
+                <button className="btn save" onClick={() => viewOrderHistory(u.id)}>Order History</button>
+                <button className="btn delete" onClick={() => deleteUser(u.id)}>Delete</button>
+              </div>
+            </div>
+          ))}
+        </>
       )}
     </AdminLayout>
   );

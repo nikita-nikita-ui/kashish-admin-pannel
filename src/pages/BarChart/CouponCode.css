@@ -4,6 +4,9 @@
   /* padding-top: 30px; */
   /* border: 2px solid black; */
 }
+.back-btn{
+  margin: 15px;
+}
 .heading{
     background: blue;
     color: white;
@@ -39,12 +42,14 @@
   border-radius: 10px;
 }
 
+
 /* Create button box */
 .create-btn-box {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width:10px;
+  background-color: pink;
+  width:90px;
 }
 
 .create-btn-box button {

@@ -22,7 +22,7 @@ export default function ViewProfile() {
 
   const fileInputRef = useRef();
   const navigate = useNavigate();
-  const token = localStorage.getItem("access_token"); // ✅ fixed token key
+  const token = localStorage.getItem("access_token"); // fixed token key
 
   useEffect(() => {
     if (!token) {

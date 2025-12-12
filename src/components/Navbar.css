@@ -1,5 +1,3 @@
-
-
 .app-navbar {
   height: 60px;
   background: #f8fafc;
@@ -7,32 +5,61 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 20px;
+  padding: 0 16px;
   position: fixed;
-  width: calc(100% - 220px); /* keeps same layout as before */
-  left: 220px;
   top: 0;
-  box-sizing: border-box;
-  z-index: 1000;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  z-index: 1400;
+  transition: left 0.25s ease, width 0.25s ease;
 }
 
-/* Left side */
+/* left area contains hamburger + admin name */
 .nav-left {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-/* Search */
+/* hamburger */
+.hamburger {
+  font-size: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: none; /* shown on small screens */
+}
+.hamburger:hover {
+  background: rgba(0,0,0,0.04);
+}
 
+/* show hamburger on mobile/tablet */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+}
 
+/* admin title */
+.admin-title {
+  font-size: 16px;
+  color: #111827;
+}
+
+/* hide admin-title on very small screens (<=303px) */
+@media (max-width: 303px) {
+  .admin-title {
+    display: none !important;
+  }
+}
 
 /* Right side */
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
+  position: relative;
+  margin: 20px;
 }
 
 /* Notification */
@@ -46,7 +73,6 @@
   height: 24px;
   opacity: 0.95;
 }
-
 .notif-count {
   position: absolute;
   top: -6px;
@@ -59,35 +85,7 @@
   box-shadow: 0 1px 2px rgba(0,0,0,0.1);
 }
 
-/* Profile area */
-.profile-area {
-  position: relative;
-}
-
-.profile-preview {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  padding: 6px 8px;
-  border-radius: 8px;
-  transition: background .12s ease;
-}
-
-.profile-preview:hover {
-  background: rgba(59,130,246,0.05);
-}
-
-.profile-name {
-  font-size: 14px;
-  color: #111827;
-  max-width: 140px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* profile image */
+/* Profile */
 .profile-img {
   width: 36px;
   height: 36px;
@@ -95,77 +93,74 @@
   object-fit: cover;
   border: 2px solid #fff;
   box-shadow: 0 2px 6px rgba(15,23,42,0.06);
+  cursor: pointer;
 }
 
 /* Dropdown */
 .profile-dropdown {
   position: absolute;
-  left: 0;
+  right: 0;
   top: 54px;
-  background: #fff;
+  background: white;
   width: 180px;
   border-radius: 10px;
-  box-shadow: 0 6px 20px rgba(2,6,23,0.12);
-  padding: 8px 0;
-  overflow: hidden;
-  z-index: 2000;
+  padding: 10px 0;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
 }
-
-
 .dropdown-item {
-  display: block;
   padding: 10px 14px;
   font-size: 14px;
-  color: #1f2937;
-  text-decoration: none;
   cursor: pointer;
-  transition: background .08s ease;
 }
-
-.dropdown-item:hover {
-  background: #f3f4f6;
-}
-
 .dropdown-item.logout {
   color: #ef4444;
   border-top: 1px solid #f1f5f9;
 }
-/* DARK MODE — Navbar */
-.dark-mode .app-navbar {
-  background: #1f1f1f !important;
-  border-bottom: 1px solid #333 !important;
+
+/* Navbar full width on small screens (no left offset) */
+@media (max-width: 630px) {
+  .app-navbar {
+    left: 0 !important;
+    width: 100% !important;
+  }
+}
+/* overlay for drawer fade */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 1400;
+  animation: fadeIn .18s ease;
 }
 
-.dark-mode .admin-title {
-  color: white !important;
+/* small fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-.dark-mode .bell-icon {
-  filter: invert(1);
+/* main content area classes */
+.admin-content {
+  margin-top: 60px;
+  margin-left: 220px;
+  padding: 18px;
+  transition: margin-left 0.25s ease;
+  min-height: calc(100vh - 60px);
+  box-sizing: border-box;
 }
 
-.dark-mode .notif-count {
-  background: #ff4d4d !important;
+/* when collapsed */
+.admin-content.collapsed {
+  margin-left: 60px;
 }
 
-.dark-mode .profile-preview:hover {
-  background: rgba(255,255,255,0.1) !important;
-}
-
-.dark-mode .profile-dropdown {
-  background: #2b2b2b !important;
-  color: white !important;
-}
-
-.dark-mode .dropdown-item {
-  color: white !important;
-}
-
-.dark-mode .dropdown-item:hover {
-  background: rgba(255,255,255,0.08) !important;
-}
-
-.dark-mode .dropdown-item.logout {
-  color: #ff6b6b !important;
-  border-top: 1px solid #444 !important;
+/* on small screens full width (no left margin) */
+@media (max-width: 768px) {
+  .admin-content {
+    margin-left: 0 !important;
+  }
+  .admin-content.no-scroll {
+    overflow: hidden;
+    height: 100vh;
+  }
 }

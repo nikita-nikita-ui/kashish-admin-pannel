@@ -10,7 +10,7 @@ import SendNotification from './pages/SendNotification';
 import Advertisement from './pages/Advertisement';  
 import Settings from './pages/Settings';
 import ViewProfile from './pages/ViewProfile';
-import UpdateProfile from './pages/UpdateProfile';
+// import UpdateProfile from './pages/UpdateProfile';
 import OrderTracking from './pages/OrderTracking';
 import CouponCode from './pages/CouponCode';
 import KalkiCertified from './pages/KalkiCertified';
@@ -82,21 +82,21 @@ function App() {
             <Advertisement />
           </PrivateRoute>
         } />
-        <Route path="/settings" element={
+        {/* <Route path="/settings" element={
           <PrivateRoute>
             <Settings />
           </PrivateRoute>
-        } />
+        } /> */}
         <Route path="/view-profile" element={
           <PrivateRoute>
             <ViewProfile />
           </PrivateRoute>
         } />
-        <Route path="/update-profile" element={
+        {/* <Route path="/update-profile" element={
           <PrivateRoute>
             <UpdateProfile />
           </PrivateRoute>
-        } />
+        } /> */}
          <Route path="/order-tracking" element={
           <PrivateRoute>
             <OrderTracking />

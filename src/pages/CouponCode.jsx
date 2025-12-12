@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./BarChart/CouponCode.css"
+import { useNavigate } from "react-router-dom";
 
 export default function CouponCode() {
   const [coupon, setCoupon] = useState("");
@@ -17,6 +18,7 @@ export default function CouponCode() {
   ]);
 
   const [copiedCode, setCopiedCode] = useState("");
+  const navigate = useNavigate()
 
   const createCoupon = () => {
     if (!coupon.trim()) return;
@@ -38,7 +40,9 @@ export default function CouponCode() {
 
   return (
     <div className="coupon-page">
+        <button className="back-btn" onClick={()=>navigate(-1)} >Back</button>
         <h2 className="heading">Coupon Code</h2>
+
 
       {/* Input Row */}
       <div className="input-row">
@@ -107,17 +111,11 @@ export default function CouponCode() {
               <span className="tick">✔</span>
             )}
 
-            {index === 0 ? (
+            {(
               <>
                 <button className="copy-btn" onClick={() => copyCode(code)}>
                   Copy Code
                 </button>
-                <button className="delete-btn" onClick={() => deleteCoupon(code)}>
-                  Delete
-                </button>
-              </>
-            ) : (
-              <>
                 <button className="delete-btn" onClick={() => deleteCoupon(code)}>
                   Delete
                 </button>

@@ -141,8 +141,7 @@
   border: none;
   font-size: 18px;
 }
-/* ========================= DARK MODE SUPPORT ========================= */
-
+/* ========================= DARK MODE SUPPORT =======================
 .dark-mode .add-category-container {
   background: #121212 !important;
   color: #e0e0e0 !important;
@@ -187,7 +186,7 @@
   background: #555 !important;
 }
 
-/* Modal */
+/* Modal
 .dark-mode .modal-box {
   background: #222 !important;
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
@@ -196,3 +195,4 @@
 .dark-mode .modal-overlay {
   background: rgba(0, 0, 0, 0.7) !important;
 }
+ */

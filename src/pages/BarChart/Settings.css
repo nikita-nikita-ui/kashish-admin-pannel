@@ -1,11 +1,11 @@
-/* PAGE WRAPPER */
+/* PAGE WRAPPER
 .settings-wrapper {
   display: flex;
   justify-content: center;
   padding: 40px 15px;
 }
 
-/* MAIN CONTAINER */
+
 .settings-container {
   width: 100%;
   max-width: 650px;
@@ -16,7 +16,7 @@
   transition: 0.3s;
 }
 
-/* HEADER */
+
 .settings-header {
   display: flex;
   justify-content: space-between;
@@ -44,7 +44,7 @@
   background: #0056b3;
 }
 
-/* CARD BOX */
+
 .settings-card {
   background: #fafafa;
   border-radius: 12px;
@@ -59,7 +59,7 @@
   font-weight: bold;
 }
 
-/* ITEMS */
+
 .setting-item {
   display: flex;
   justify-content: space-between;
@@ -76,7 +76,7 @@
   border-color: #007bff;
 }
 
-/* TOGGLE SWITCH */
+
 .switch {
   position: relative;
   width: 52px;
@@ -118,7 +118,6 @@ input:checked + .slider:before {
   transform: translateX(24px);
 }
 
-/* ACTION BUTTONS */
 .settings-actions {
   margin-top: 25px;
   display: flex;
@@ -156,7 +155,7 @@ input:checked + .slider:before {
   background-color: #b02a37;
 }
 
-/* DARK MODE */
+
 .dark-mode {
   background-color: #111 !important;
   color: rgb(121, 121, 201) !important;
@@ -194,4 +193,4 @@ input:checked + .slider:before {
 
 .dark-mode .slider {
   background-color: #666;
-}
+} */

@@ -1,105 +1,86 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./BarChart/Login.css";
-import { BASE_URL } from "../api/BaseUrl";
 
-export default function Login() {
+export default function AdminLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
   const navigate = useNavigate();
 
-  // ✅ Redirect if already logged in
-  useEffect(() => {
-    const token = localStorage.getItem("access_token");
-    if (token) {
-      navigate("/dashboard");
-    }
-  }, [navigate]);
+  // STATIC CREDENTIALS
+  const STATIC_ADMIN = {
+    email: "admin1@gmail.com",
+    password: "admin@123"
+  }; 
 
-  const handleSubmit = async (e) => {
+  const handleLogin = (e) => {
     e.preventDefault();
     setError("");
-    setLoading(true);
 
-    try {
-      const res = await fetch(`${BASE_URL}/api/admin/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
+    // Check against static data instead of API
+    if (email === STATIC_ADMIN.email && password === STATIC_ADMIN.password) {
+      
+      localStorage.setItem("access_token", "static_dev_token_123");
+      
+      localStorage.setItem("user_type", "admin");
+  
+      localStorage.setItem("admin_data", JSON.stringify({ name: "Admin User", email: email }));
 
-      const data = await res.json().catch(() => ({}));
-
-      if (!res.ok) {
-        if (res.status === 401) {
-          setError("Invalid credentials — email or password wrong.");
-        } else {
-          setError(data.message || "Login failed. Try again later.");
-        }
-        setLoading(false);
-        return;
-      }
-
-      // ✅ Save token and admin info
-      const token = data.token || data.access_token;
-      if (!token) {
-        setError("Login succeeded but token not returned by API.");
-        setLoading(false);
-        return;
-      }
-
-      localStorage.setItem("access_token", token); // <-- matches PrivateRoute
-      localStorage.setItem("admin", JSON.stringify(data.admin));
-
-      // ✅ Redirect to dashboard
-      navigate("/dashboard");
-    } catch (err) {
-      console.error(err);
-      setError("Network error. Please check your connection.");
-      setLoading(false);
+      window.location.href = "/admin/dashboard"; 
+    } else {
+      setError("Static Login Failed: Invalid email or password.");
     }
   };
 
   return (
-    <div className="login-page">
-      {error && <h2 className="error-top-message">{error}</h2>}
-
-      <div className="login-container">
-        <div className="login-box">
-          <h2>Login</h2>
-          <form onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label>Email</label>
-              <input
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label>Password</label>
-              <input
-                type="password"
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
-
-            <button type="submit" className="login-btn" disabled={loading}>
-              {loading ? "Logging in..." : "Login"}
-            </button>
-            <a href="#">Forget Password</a>
-          </form>
+    <div className="admin-login-wrapper" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: '#f4f7fe' }}>
+      <form onSubmit={handleLogin} style={{ background: '#fff', padding: '40px', borderRadius: '20px', boxShadow: '0 10px 25px rgba(0,0,0,0.05)', width: '100%', maxWidth: '400px' }}>
+        <h2 style={{ textAlign: 'center', fontWeight: '900', marginBottom: '20px', color: '#333' }}>Admin Login</h2>
+        <p style={{ textAlign: 'center', fontSize: '12px', color: '#888', marginBottom: '20px' }}>Development Mode (Static Login)</p>
+        
+        {error && (
+          <div style={{ color: 'red', background: '#ffeeee', padding: '10px', borderRadius: '8px', marginBottom: '15px', fontSize: '13px', textAlign: 'center', fontWeight: 'bold' }}>
+            {error}
+          </div>
+        )}
+        
+        <div style={{ marginBottom: '15px' }}>
+          <label style={{ fontSize: '12px', fontWeight: 'bold', color: '#666' }}>Email Address</label>
+          <input 
+            type="email" 
+            value={email} 
+            onChange={(e) => setEmail(e.target.value)} 
+            placeholder="admin1@gmail.com"
+            required 
+            style={{ width: '100%', padding: '12px', marginTop: '5px', border: '1px solid #ddd', borderRadius: '10px', outline: 'none' }} 
+          />
         </div>
-      </div>
+
+        <div style={{ marginBottom: '20px' }}>
+          <label style={{ fontSize: '12px', fontWeight: 'bold', color: '#666' }}>Password</label>
+          <input 
+            type="password" 
+            value={password} 
+            onChange={(e) => setPassword(e.target.value)} 
+            placeholder="admin@123"
+            required 
+            style={{ width: '100%', padding: '12px', marginTop: '5px', border: '1px solid #ddd', borderRadius: '10px', outline: 'none' }} 
+          />
+        </div>
+
+        <button 
+          type="submit" 
+          style={{ width: '100%', padding: '15px', border: 'none', background: '#004AAD', color: '#fff', fontWeight: 'bold', borderRadius: '10px', cursor: 'pointer', transition: '0.3s' }}
+          onMouseOver={(e) => e.target.style.background = '#003580'}
+          onMouseOut={(e) => e.target.style.background = '#004AAD'}
+        >
+          LOGIN NOW
+        </button>
+
+        <div style={{ marginTop: '20px', textAlign: 'center', fontSize: '11px', color: '#bbb' }}>
+           Static Bypass Enabled for Testing
+        </div>
+      </form>
     </div>
   );
 }
